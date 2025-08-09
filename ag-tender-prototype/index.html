@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgTender — Экосистема закупок</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__row">
+        <div class="logo">AgTender</div>
+        <nav class="nav">
+          <button class="btn btn--ghost" id="openOnboarding">Онбординг</button>
+          <button class="btn" id="openCalc">Получить гибкие условия оплаты</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Hero / Dashboard -->
+      <section class="hero">
+        <div class="hero__left">
+          <h1>Закупайте безопасно. Управляйте финансами. Получайте бонусы.</h1>
+          <p class="hero__sub">Тендерная экосистема с проверкой контрагентов, финансированием и сопровождением сделки.</p>
+          <div class="hero__cta">
+            <button class="btn" id="ctaFinance">Рассчитать выгоду</button>
+            <button class="btn btn--ghost" id="ctaConsult">Запросить консультацию</button>
+          </div>
+          <div class="badges">
+            <span class="badge badge--verified" title="Проверено по госреестрам">Проверено</span>
+            <span class="badge" title="Сопровождение сделки">Гарантия сделки</span>
+          </div>
+        </div>
+        <div class="hero__right card">
+          <h3>Быстрый доступ</h3>
+          <ul class="quick-actions">
+            <li><button class="link" id="openBulk">Совместные закупки</button></li>
+            <li><a class="link" href="documents.html">Документы и ЭДО</a></li>
+            <li><button class="link" id="openRewards">Бонусы и купоны</button></li>
+          </ul>
+          <div class="progress">
+            <div class="progress__label">Прогресс онбординга</div>
+            <div class="progress__bar"><div class="progress__fill" style="width: 60%"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rewards & Gamification Modal -->
+      <div class="modal" id="rewardsModal" aria-hidden="true">
+        <div class="modal__dialog">
+          <button class="modal__close" data-close>×</button>
+          <h3>Бонусы и геймификация</h3>
+          <div class="grid grid--2">
+            <div class="card">
+              <h4>Ваш уровень и прогресс</h4>
+              <div class="progress">
+                <div class="progress__label">До следующего уровня: 40%</div>
+                <div class="progress__bar"><div class="progress__fill" style="width: 60%"></div></div>
+              </div>
+              <ul class="checklist" style="margin-top:10px">
+                <li><label><input type="checkbox" checked disabled /> Заполнить профиль</label></li>
+                <li><label><input type="checkbox" checked disabled /> Пройти проверку</label></li>
+                <li><label><input type="checkbox" /> Участвовать в 1 тендере</label></li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Магазин купонов</h4>
+              <ul class="rating-panel__list" id="couponList">
+                <li class="rating-item"><span>Скидка 10% на комиссию</span><button class="btn btn--ghost" data-claim>Получить</button></li>
+                <li class="rating-item"><span>Приоритетная верификация</span><button class="btn btn--ghost" data-claim>Получить</button></li>
+                <li class="rating-item"><span>Консультация эксперта</span><button class="btn btn--ghost" data-claim>Получить</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tenders list with guarantee and ratings -->
+      <section class="section">
+        <div class="section__head">
+          <h2>Актуальные тендеры</h2>
+          <div class="filters">
+            <select id="ratingFilter">
+              <option value="all">Рейтинг: любой</option>
+              <option value="A">A и выше</option>
+              <option value="B">B и выше</option>
+            </select>
+            <button class="btn btn--ghost" id="openRatingPanel">Панель рейтинга</button>
+          </div>
+        </div>
+        <div class="tenders" id="tenderList">
+          <!-- tender cards injected by JS -->
+        </div>
+      </section>
+
+      <!-- Finance banner with CTA -->
+      <section class="banner banner--finance">
+        <div class="banner__content">
+          <h3>Финансовые инструменты для бизнеса</h3>
+          <p>Рассрочка, факторинг, гибкие условия оплаты и сопровождение сделки.</p>
+        </div>
+        <div class="banner__actions">
+          <button class="btn" id="bannerCalc">Получить гибкие условия оплаты</button>
+          <button class="btn btn--ghost" id="bannerConsult">Запросить консультацию</button>
+        </div>
+      </section>
+
+      <!-- Joint purchases -->
+      <section class="section">
+        <div class="section__head">
+          <h2>Совместные закупки</h2>
+          <div class="section__actions">
+            <button class="btn" id="createBulk">Создать закупку</button>
+            <button class="btn btn--ghost" id="joinBulk">Присоединиться</button>
+          </div>
+        </div>
+        <div class="card" id="bulkModule">
+          <canvas id="bulkChart" height="120" aria-label="График экономии"></canvas>
+          <div class="legend">
+            <span class="dot dot--accent"></span> Экономия от количества участников
+          </div>
+        </div>
+      </section>
+
+      <!-- Reviews / Cases -->
+      <section class="section">
+        <h2>Кейсы и отзывы</h2>
+        <div class="reviews" id="reviews">
+          <!-- injected by JS -->
+        </div>
+      </section>
+
+      <!-- Chat widget -->
+      <div class="chat" id="chat">
+        <button class="chat__toggle" id="chatToggle">Поддержка</button>
+        <div class="chat__window" id="chatWindow" aria-hidden="true">
+          <div class="chat__header">Чат поддержки</div>
+          <div class="chat__messages" id="chatMessages"></div>
+          <div class="chat__input">
+            <input type="text" id="chatInput" placeholder="Ваш вопрос..." />
+            <button class="btn" id="chatSend">Отправить</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Rating dashboard modal -->
+    <div class="modal" id="ratingModal" aria-hidden="true">
+      <div class="modal__dialog">
+        <button class="modal__close" data-close>×</button>
+        <h3>Панель рейтинга надёжности</h3>
+        <div class="rating-panel">
+          <div class="rating-panel__filters">
+            <label class="switch"><input type="checkbox" id="onlyVerified" /> <span>Только проверенные</span></label>
+            <label class="switch"><input type="checkbox" id="onlyGuarantee" /> <span>С гарантией сделки</span></label>
+          </div>
+          <div class="rating-panel__chart">
+            <canvas id="ratingChart" height="120"></canvas>
+          </div>
+          <ul class="rating-panel__list" id="ratingList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finance calculator modal -->
+    <div class="modal" id="calcModal" aria-hidden="true">
+      <div class="modal__dialog">
+        <button class="modal__close" data-close>×</button>
+        <h3>Калькулятор рассрочки</h3>
+        <form class="grid grid--2" id="calcForm">
+          <label>
+            Сумма сделки, ₽
+            <input type="number" id="amount" min="10000" value="500000" required />
+          </label>
+          <label>
+            Срок, мес
+            <input type="number" id="months" min="1" max="24" value="6" required />
+          </label>
+          <label>
+            Ставка, % годовых
+            <input type="number" id="rate" step="0.1" min="0" value="12" required />
+          </label>
+          <label>
+            Отсрочка, дней
+            <input type="number" id="grace" min="0" max="90" value="15" />
+          </label>
+          <div class="grid__full">
+            <button type="submit" class="btn">Рассчитать</button>
+            <button type="button" class="btn btn--ghost" id="openConsultForm">Запросить консультацию</button>
+          </div>
+        </form>
+        <div class="calc__result" id="calcResult" hidden></div>
+        <form class="consult" id="consultForm" hidden>
+          <h4>Заявка на консультацию</h4>
+          <label>Контактное лицо <input type="text" required /></label>
+          <label>Телефон <input type="tel" required /></label>
+          <label>Email <input type="email" required /></label>
+          <button class="btn" type="submit">Отправить</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Onboarding modal -->
+    <div class="modal" id="onboardingModal" aria-hidden="true">
+      <div class="modal__dialog modal__dialog--narrow">
+        <button class="modal__close" data-close>×</button>
+        <div class="onboarding" id="onboarding">
+          <div class="onboarding__slide is-active">
+            <h3>Добро пожаловать в AgTender</h3>
+            <p>Экосистема закупок с прозрачностью и безопасностью.</p>
+            <button class="btn" data-next>Далее</button>
+          </div>
+          <div class="onboarding__slide">
+            <h3>Гарантия сделки</h3>
+            <p>Сопровождение и защита платежа на каждом этапе.</p>
+            <button class="btn" data-next>Далее</button>
+          </div>
+          <div class="onboarding__slide">
+            <h3>Гибкие финансы</h3>
+            <p>Рассрочка, факторинг, быстрая проверка контрагентов.</p>
+            <button class="btn" data-close>Начать</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
